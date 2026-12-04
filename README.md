@@ -8,7 +8,7 @@ Hub brings agent chats, shared files, Pages, and recurring work into one workspa
 
 <a href="docs/assets/hub-workspace@2x.webp">
   <picture>
-    <source srcset="docs/assets/hub-workspace.webp 1x, docs/assets/hub-workspace@2x.webp 2x">
+    <source srcset="docs/assets/hub-workspace@2x.webp 2x, docs/assets/hub-workspace.webp 1x">
     <img src="docs/assets/hub-workspace.webp" data-full="docs/assets/hub-workspace@2x.webp" width="1440" height="900" alt="Hub workspace showing a sample launch handoff with task owners, status, and a decision to make">
   </picture>
 </a>
@@ -51,7 +51,7 @@ flowchart TD
 
 <a href="docs/assets/hub-admin@2x.webp">
   <picture>
-    <source srcset="docs/assets/hub-admin.webp 1x, docs/assets/hub-admin@2x.webp 2x">
+    <source srcset="docs/assets/hub-admin@2x.webp 2x, docs/assets/hub-admin.webp 1x">
     <img src="docs/assets/hub-admin.webp" data-full="docs/assets/hub-admin@2x.webp" width="1440" height="900" alt="Hub People settings showing sample team members, roles, sign-in controls, and the admin navigation">
   </picture>
 </a>
