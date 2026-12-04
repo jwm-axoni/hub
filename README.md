@@ -9,11 +9,11 @@ Hub brings agent chats, shared files, Pages, and recurring work into one workspa
 <a href="docs/assets/hub-workspace@2x.webp">
   <picture>
     <source srcset="docs/assets/hub-workspace@2x.webp 2x, docs/assets/hub-workspace.webp 1x">
-    <img src="docs/assets/hub-workspace.webp" data-full="docs/assets/hub-workspace@2x.webp" width="1440" height="900" alt="Hub workspace showing a sample launch handoff with task owners, status, and a decision to make">
+    <img src="docs/assets/hub-workspace.webp" data-full="docs/assets/hub-workspace@2x.webp" width="1120" alt="Nova’s launch handoff in the light Frosted workspace, with portraits of Nova, Kestrel, and Piper in the sidebar">
   </picture>
 </a>
 
-*A sample launch handoff in a local Hub demo. The conversation and team are fictional. Select the image for full resolution.*
+*Nova turns a fictional team’s launch notes into a handoff. Select either screenshot to see it at full size.*
 
 ## Workspace
 
@@ -52,11 +52,11 @@ flowchart TD
 <a href="docs/assets/hub-admin@2x.webp">
   <picture>
     <source srcset="docs/assets/hub-admin@2x.webp 2x, docs/assets/hub-admin.webp 1x">
-    <img src="docs/assets/hub-admin.webp" data-full="docs/assets/hub-admin@2x.webp" width="1440" height="900" alt="Hub People settings showing sample team members, roles, sign-in controls, and the admin navigation">
+    <img src="docs/assets/hub-admin.webp" data-full="docs/assets/hub-admin@2x.webp" width="1120" alt="The dark Frosted Agents settings screen shows three demo agents, their portraits, and their access and enablement controls">
   </picture>
 </a>
 
-*People settings in the local demo. All names and addresses are sample data.*
+*Admins can reorder the team, change who can use an agent, and switch agents on or off.*
 
 | Area | What admins manage |
 | --- | --- |
