@@ -9,11 +9,11 @@ Hub brings agent chats, shared files, Pages, and recurring work into one workspa
 <a href="docs/assets/hub-workspace@2x.webp">
   <picture>
     <source srcset="docs/assets/hub-workspace@2x.webp 2x, docs/assets/hub-workspace.webp 1x">
-    <img src="docs/assets/hub-workspace.webp" data-full="docs/assets/hub-workspace@2x.webp" width="1120" alt="Nova’s launch handoff in the light Frosted workspace, with portraits of Nova, Kestrel, and Piper in the sidebar">
+    <img src="docs/assets/hub-workspace.webp" data-full="docs/assets/hub-workspace@2x.webp" width="1440" alt="Nova’s launch handoff, with team portraits in a row on the left and the rollout checklist and teammates in the sidecar on the right">
   </picture>
 </a>
 
-*Nova turns a fictional team’s launch notes into a handoff. Select either screenshot to see it at full size.*
+*Nova turns a fictional team’s launch notes into a handoff. The sidecar shows the checklist and the two agents who helped. Select any screenshot to see it at full size.*
 
 ## Workspace
 
@@ -22,6 +22,15 @@ Hub brings agent chats, shared files, Pages, and recurring work into one workspa
 | **Chats and agents** | Talk to a personal or shared agent. Give agents their own instructions, skills, and app access. |
 | **Projects, Pages, and Library** | Group related work, edit shared Pages, and keep reference material in Library collections. |
 | **Apps and automations** | Connect tools a team already uses, choose which agents can use them, and schedule recurring work. |
+
+<a href="docs/assets/hub-profile@2x.webp">
+  <picture>
+    <source srcset="docs/assets/hub-profile@2x.webp 2x, docs/assets/hub-profile.webp 1x">
+    <img src="docs/assets/hub-profile.webp" data-full="docs/assets/hub-profile@2x.webp" width="1440" alt="Nova’s profile beside the launch conversation, with her portrait, role, instructions, and memory">
+  </picture>
+</a>
+
+*Select Nova’s name in a reply to open her profile beside the conversation. The Memory tab shows her instructions and what she remembers for you.*
 
 ## Architecture
 
