@@ -1,6 +1,4 @@
-# Hub
-
-**A workspace for people and AI agents.**
+# <picture><source srcset="docs/assets/cover@2x.webp 2x, docs/assets/cover.webp 1x"><img src="docs/assets/cover.webp" width="1000" alt="Agent Hub — a shared workspace for people and AI agents"></picture>
 
 Hub brings agent chats, shared files, Pages, and recurring work into one workspace. A team can run its own installation, choose a model provider, and decide who can use each agent and what connected apps it can reach.
 
@@ -34,16 +32,13 @@ Hub brings agent chats, shared files, Pages, and recurring work into one workspa
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    Browser["Browser · React workspace"] -->|"Session and API requests"| Hub["Hub · Hono API and access checks"]
-    Hub -->|"Chats, permissions, jobs"| DB[("PostgreSQL + pgvector")]
-    Hub -->|"Uploads and attachments"| Files[("File storage")]
-    Hub -->|"Agent run"| Runtime["Agent runtime"]
-    Runtime -->|"Model requests"| Models["Configured model endpoint"]
-    Runtime -->|"Tool calls"| Hub
-    Hub -.->|"Code execution, when enabled"| Sandbox["Isolated sandbox runner"]
-```
+<a href="docs/assets/architecture@2x.webp">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/assets/architecture-mobile@2x.webp 2x, docs/assets/architecture-mobile.webp 1x">
+    <source srcset="docs/assets/architecture@2x.webp 2x, docs/assets/architecture.webp 1x">
+    <img src="docs/assets/architecture.webp" width="1000" alt="The browser sends requests to the Hub API. The API checks access, reads workspace records and files, and starts agent runs. The runtime calls the configured model and sends tool calls through the API. An optional sandbox handles code execution.">
+  </picture>
+</a>
 
 - **Web and API.** Hub serves the React app and Hono API from the same production image. The image can run through Docker Compose or Kubernetes.
 - **State and storage.** PostgreSQL stores workspace records, queued work, and events used by live replies. Uploads can use S3-compatible storage or local disk on a single server.
