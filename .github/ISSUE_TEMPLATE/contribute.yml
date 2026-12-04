@@ -1,0 +1,31 @@
+name: Want to contribute?
+description: Share an idea for Hub or ask to work on the code.
+title: "[Contribution] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your interest in Hub. Your issue will be public. Leave out credentials, client information, and private contact details.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: How would you like to help?
+      options:
+        - Work on the code
+        - Test Hub or help with documentation
+        - Propose a feature
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to work on?
+      description: Tell us what you would build, fix, or help test.
+    validations:
+      required: true
+  - type: input
+    id: example
+    attributes:
+      label: Link to relevant public work
+      description: Optional. A repository, project, or write-up is enough.
