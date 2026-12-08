@@ -1,0 +1,82 @@
+name: CI
+
+# The Hub gate, in the cloud. Public repo, so standard runners are free.
+# Mirrors scripts/check.sh on the mini: lint, format, typecheck, test.
+# Path-filtered so README/docs changes on the showcase tree never trigger it;
+# it starts working the day the code migrates in.
+
+on:
+  pull_request:
+    paths:
+      - 'apps/**'
+      - 'packages/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'tsconfig*.json'
+      - '.github/workflows/ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'apps/**'
+      - 'packages/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'tsconfig*.json'
+      - '.github/workflows/ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: Hub gate (check.sh)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: hub_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      # Tells check.sh to use this Postgres instead of starting its own,
+      # and skips the macOS lockf serialization (one gate per runner anyway).
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/hub_test
+      HUB_CHECK_LOCKED: '1'
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        # Version comes from the packageManager field in package.json (pnpm@10.28.0).
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright Chromium (browser tests)
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run the gate
+        run: scripts/check.sh --ci
